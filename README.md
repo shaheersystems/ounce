@@ -1,36 +1,195 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Support - Authentication System
 
-## Getting Started
+A modern authentication system built with **Better Auth**, **Prisma**, and **PostgreSQL** for Next.js 15.
 
-First, run the development server:
+## 🚀 Quick Start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. **Clone and install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Set up your environment:**
+   ```bash
+   # Copy the example environment file
+   cp .env.example .env
+   ```
+
+3. **Configure your database:**
+   - Update the `DATABASE_URL` in `.env` with your PostgreSQL credentials
+   - Generate a secure secret for `BETTER_AUTH_SECRET`
+
+4. **Run database migration:**
+   ```bash
+   npx prisma migrate dev --name init
+   # or
+   npx prisma db push
+   ```
+
+5. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+6. **Open your browser:**
+   Visit [http://localhost:3000](http://localhost:3000)
+
+## 📚 Documentation
+
+For detailed setup instructions, see [SETUP.md](./SETUP.md)
+
+## ✨ Features
+
+- 🔐 **Email & Password Authentication** - Secure user authentication
+- 🗄️ **PostgreSQL Database** - Production-ready database
+- 🔒 **Session Management** - Secure session handling
+- 🎨 **Modern UI** - Beautiful, responsive design with Tailwind CSS
+- 🛡️ **Type-Safe** - Full TypeScript support with Prisma
+- ⚡ **Better Auth** - Framework-agnostic authentication
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Authentication:** Better Auth
+- **Database:** PostgreSQL with Prisma ORM
+- **Styling:** Tailwind CSS
+- **Language:** TypeScript
+
+## 📁 Project Structure
+
+```
+ai-support/
+├── src/
+│   ├── app/
+│   │   ├── api/auth/[...all]/     # Auth API routes
+│   │   ├── auth/                  # Auth pages (signin, signup)
+│   │   ├── dashboard/             # Protected dashboard
+│   │   └── page.tsx               # Landing page
+│   ├── lib/
+│   │   ├── auth.ts                # Server-side auth config
+│   │   └── auth-client.ts         # Client-side auth config
+│   └── generated/prisma/          # Generated Prisma client
+├── prisma/
+│   └── schema.prisma              # Database schema
+├── .env.example                   # Environment variables template
+└── SETUP.md                       # Detailed setup guide
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔑 Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env` file with the following variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Database
+DATABASE_URL="postgresql://username:password@localhost:5432/ai-support?schema=public"
 
-## Learn More
+# Better Auth
+BETTER_AUTH_SECRET="your-secret-key"
+BETTER_AUTH_URL="http://localhost:3000"
 
-To learn more about Next.js, take a look at the following resources:
+# Next.js Public
+NEXT_PUBLIC_BETTER_AUTH_URL="http://localhost:3000"
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📖 Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Authentication Flow
 
-## Deploy on Vercel
+1. **Sign Up**: Navigate to `/auth/signup` to create a new account
+2. **Sign In**: Go to `/auth/signin` to log into your account
+3. **Dashboard**: Access `/dashboard` to view your protected content
+4. **Sign Out**: Click the sign-out button in the dashboard
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Protected Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The dashboard page (`/dashboard`) is protected and requires authentication. If a user is not authenticated, they will be redirected to the sign-in page.
+
+## 🗃️ Database Schema
+
+The system uses four main tables:
+
+- **User**: User profiles and information
+- **Account**: Authentication credentials and provider data
+- **Session**: Active user sessions
+- **Verification**: Email verification tokens
+
+## 🔧 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+- `npx prisma studio` - Open Prisma Studio (database GUI)
+- `npx prisma migrate dev` - Create and apply migrations
+- `npx prisma generate` - Generate Prisma client
+
+## 🚀 Deployment
+
+### Prerequisites
+
+1. Set up a production PostgreSQL database
+2. Configure environment variables in your hosting platform
+3. Build the application
+
+### Recommended Platforms
+
+- **Vercel** (Recommended for Next.js)
+- **Railway**
+- **Render**
+- **Netlify**
+
+### Environment Variables for Production
+
+Make sure to update:
+- `DATABASE_URL` - Production database connection string
+- `BETTER_AUTH_SECRET` - Strong, unique secret
+- `BETTER_AUTH_URL` - Your production domain
+- `NEXT_PUBLIC_BETTER_AUTH_URL` - Your production domain
+
+## 🔐 Security Best Practices
+
+- ✅ Use strong, unique secrets in production
+- ✅ Enable SSL/TLS for database connections
+- ✅ Regularly update dependencies
+- ✅ Enable email verification for production
+- ✅ Implement rate limiting on auth endpoints
+- ✅ Use environment variables for sensitive data
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🆘 Troubleshooting
+
+### Database Connection Issues
+
+- Verify your `DATABASE_URL` format
+- Ensure PostgreSQL is running
+- Check firewall/network settings
+
+### Authentication Errors
+
+- Confirm `BETTER_AUTH_SECRET` is set
+- Verify API routes are accessible
+- Check browser console for errors
+
+For more detailed troubleshooting, see [SETUP.md](./SETUP.md)
+
+## 📚 Resources
+
+- [Better Auth Documentation](https://better-auth.com)
+- [Prisma Documentation](https://prisma.io/docs)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
+
+## ⭐ Show Your Support
+
+If you find this project helpful, please give it a star!
+
+---
+
+Built with ❤️ using Better Auth, Prisma, and Next.js
