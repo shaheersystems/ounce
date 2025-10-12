@@ -37,7 +37,7 @@ export default function SignUpPage() {
       }
 
       if (data) {
-        router.push("/dashboard");
+        router.push("/auth/create-organization");
       }
     } catch {
       setError("An unexpected error occurred");
@@ -46,8 +46,8 @@ export default function SignUpPage() {
   };
 
   return (
-       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-full max-w-md">
         <Card className="p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -126,11 +126,7 @@ export default function SignUpPage() {
               </p>
             </div>
 
-            <Button
-              type="submit"
-              disabled={loading}
-              className="w-full"
-            >
+            <Button type="submit" disabled={loading} className="w-full">
               {loading ? "Creating account..." : "Sign Up"}
             </Button>
           </form>
@@ -151,4 +147,3 @@ export default function SignUpPage() {
     </div>
   );
 }
-
